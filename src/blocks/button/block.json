@@ -1,0 +1,64 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "daisy-gutenberg/button",
+	"version": "0.1.0",
+	"title": "DaisyUI Button",
+	"category": "daisy-gutenberg",
+	"icon": "button",
+	"description": "A customizable DaisyUI button with colors, sizes, outlines, and links.",
+	"keywords": ["button", "link", "cta", "daisyui"],
+	"attributes": {
+		"text": {
+			"type": "string",
+			"default": "Click here"
+		},
+		"url": {
+			"type": "string",
+			"default": ""
+		},
+		"linkTarget": {
+			"type": "string",
+			"default": "_self"
+		},
+		"rel": {
+			"type": "string",
+			"default": ""
+		},
+		"color": {
+			"type": "string",
+			"default": "primary"
+		},
+		"size": {
+			"type": "string",
+			"default": "md"
+		},
+		"variant": {
+			"type": "string",
+			"default": "solid"
+		},
+		"isWide": {
+			"type": "boolean",
+			"default": false
+		},
+		"isBlock": {
+			"type": "boolean",
+			"default": false
+		},
+		"shape": {
+			"type": "string",
+			"default": "default"
+		},
+		"state": {
+			"type": "string",
+			"default": "default"
+		}
+	},
+	"supports": {
+		"align": ["left", "center", "right"],
+		"html": false
+	},
+	"textdomain": "daisy-gutenberg",
+	"editorScript": "file:./index.ts",
+	"style": "daisy-gutenberg-main"
+}

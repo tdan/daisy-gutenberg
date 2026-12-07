@@ -6,7 +6,7 @@
 }
 
 /* Ensure DaisyUI popovers and dropdowns layer properly above editor canvas */
-.editor-styles-wrapper .dropdown-content,
-.editor-styles-wrapper .modal {
+.editor-styles-wrapper .dg-dropdown-content,
+.editor-styles-wrapper .dg-modal {
 	z-index: 100;
 }

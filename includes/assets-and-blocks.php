@@ -72,9 +72,11 @@ add_action('init', __NAMESPACE__ . '\register_blocks', 10);
  */
 function enqueue_editor_styles(): void
 {
-	wp_enqueue_style('daisy-gutenberg-editor');
+	if (is_admin()) {
+		wp_enqueue_style('daisy-gutenberg-editor');
+	}
 }
-add_action('enqueue_block_editor_assets', __NAMESPACE__ . '\enqueue_editor_styles');
+add_action('enqueue_block_assets', __NAMESPACE__ . '\enqueue_editor_styles');
 
 /**
  * Register a dedicated category in the Gutenberg block inserter.

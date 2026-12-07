@@ -1,4 +1,4 @@
-/* Because we remove preflight.css,
+/** Because we remove preflight.css,
  * We need minimal reset scoped strictly to daisy-gutenberg blocks
  **/
 body.editor-styles-wrapper [data-type^="daisy-gutenberg/"],
