@@ -56,10 +56,10 @@ function get_daisy_themes(): array {
  * Get the currently active theme slug stored in WordPress options.
  */
 function get_active_theme(): string {
-	$saved_theme = get_option( DAISY_GUTENBERG_OPTION_THEME, 'light' );
+	$saved_theme_idx = get_option( DAISY_GUTENBERG_OPTION_THEME, 'light' );
 	$all_themes  = get_daisy_themes();
 
-	return array_key_exists( $saved_theme, $all_themes ) ? $saved_theme : 'light';
+	return array_key_exists( $saved_theme_idx, $all_themes ) ? $all_themes[$saved_theme_idx] : 'light';
 }
 
 /**

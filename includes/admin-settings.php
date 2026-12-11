@@ -50,11 +50,11 @@ add_action('admin_init', __NAMESPACE__ . '\register_settings');
 function render_theme_select_field(): void
 {
 	$current_theme = get_active_theme();
-	$themes        = get_daisy_themes();
+	$themes = get_daisy_themes();
 ?>
 	<select name="<?php echo esc_attr(DAISY_GUTENBERG_OPTION_THEME); ?>" id="<?php echo esc_attr(DAISY_GUTENBERG_OPTION_THEME); ?>" style="min-width: 250px;">
 		<?php foreach ($themes as $slug => $label) : ?>
-			<option value="<?php echo esc_attr($slug); ?>" <?php selected($current_theme, $slug); ?>>
+			<option value="<?php echo esc_attr($slug); ?>" <?php selected($current_theme, $label); ?>>
 				<?php echo esc_html($label); ?>
 			</option>
 		<?php endforeach; ?>
