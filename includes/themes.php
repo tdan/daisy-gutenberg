@@ -63,6 +63,24 @@ function get_active_theme(): string {
 }
 
 /**
+ * Check if dark mode is enabled
+ y*/
+function is_dark_mode_enabled(): bool{
+	return (bool) get_option(DAISY_GUTENBERG_OPTION_DARK_MODE_ENABLE, false);
+}
+
+/**
+ * Get current dark theme
+ */
+function get_active_dark_theme(): string {
+	$saved_dark_theme_idx = get_option(DAISY_GUTENBERG_OPTION_DARK_THEME, "dark");
+	$all_themes = get_daisy_themes();
+
+	return array_key_exists($saved_dark_theme_idx, $all_themes)
+			? $all_themes[$saved_dark_theme_idx]
+			: "dark";
+}
+/**
  * Inject data-theme="<theme>" into the frontend <html> tag via language_attributes.
  */
 function inject_frontend_theme_attribute( string $output ): string {

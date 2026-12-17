@@ -9,6 +9,32 @@ namespace DaisyGutenberg;
 defined('ABSPATH') || exit;
 
 /**
+ * Register Admin Page assets
+ */
+function register_admin_assets( string $hook_suffix ): void {
+    // Only load on our specific settings subpage (Settings -> Daisy Gutenberg)
+    if ( 'settings_page_daisy-gutenberg' !== $hook_suffix ) {
+        return;
+    }
+
+    wp_enqueue_style(
+        "daisy-gutenberg-admin",
+        DAISY_GUTENBERG_URL . "assets/css/admin-settings.css",
+        array(),
+        DAISY_GUTENBERG_VERSION,
+    );
+
+    wp_enqueue_script(
+        "daisy-gutenberg-admin",
+        DAISY_GUTENBERG_URL . "assets/js/admin-settings.js",
+        array(),
+        DAISY_GUTENBERG_VERSION,
+    );
+}
+add_action( 'admin_enqueue_scripts', __NAMESPACE__ . '\register_admin_assets' );
+
+
+/**
  * Register core global stylesheets with modification-time cache busting.
  * Priority 9 ensures assets exist before blocks initialize.
  */
