@@ -89,43 +89,25 @@ function inject_frontend_theme_attribute( string $output ): string {
 }
 add_filter( 'language_attributes', __NAMESPACE__ . '\inject_frontend_theme_attribute' );
 
+
 /**
- * Inject dynamic theme observer script into the Gutenberg Block Editor.
+ * Enqueue editor canvas theme synchronization script.
  */
-function inject_editor_theme_script(): void {
-	$active_theme = get_active_theme();
-
-	$inline_script = sprintf(
-		'(function() {
-			var theme = %s;
-			function applyDaisyTheme() {
-				// 1. Classic non-iframed editor wrapper
-				var wrapper = document.querySelector(".editor-styles-wrapper");
-				if (wrapper && wrapper.getAttribute("data-theme") !== theme) {
-					wrapper.setAttribute("data-theme", theme);
-				}
-
-				// 2. Modern iframed editor canvas (WordPress 6.3+)
-				var iframe = document.querySelector("iframe[name=\"editor-canvas\"]");
-				if (iframe && iframe.contentDocument && iframe.contentDocument.documentElement) {
-					if (iframe.contentDocument.documentElement.getAttribute("data-theme") !== theme) {
-						iframe.contentDocument.documentElement.setAttribute("data-theme", theme);
-					}
-				}
-			}
-
-			if (document.readyState === "loading") {
-				document.addEventListener("DOMContentLoaded", applyDaisyTheme);
-			} else {
-				applyDaisyTheme();
-			}
-
-			var observer = new MutationObserver(applyDaisyTheme);
-			observer.observe(document.body, { childList: true, subtree: true });
-		})();',
-		wp_json_encode( $active_theme )
+function enqueue_editor_theme_sync_script(): void {
+	wp_enqueue_script(
+		"daisy-gutenberg-editor-theme-sync",
+		DAISY_GUTENBERG_URL . "assets/js/editor-theme-sync.js",
+		array( "wp-block-editor" ),
+		DAISY_GUTENBERG_VERSION,
+		true // Load in footer
 	);
 
-	wp_add_inline_script( 'wp-block-editor', $inline_script );
+	wp_localize_script(
+		'daisy-gutenberg-editor-theme-sync',
+		'daisyGutenbergEditorConfig',
+		array(
+			'activeTheme' => get_active_theme(),
+		)
+	);
 }
-add_action( 'enqueue_block_editor_assets', __NAMESPACE__ . '\inject_editor_theme_script' );
+add_action( 'enqueue_block_editor_assets', __NAMESPACE__ . '\enqueue_editor_theme_sync_script' );
